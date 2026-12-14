@@ -1,3 +1,7 @@
+using System.DirectoryServices;
+using System.Drawing.Text;
+using System.Numerics;
+
 namespace Lab5
 {
     public partial class Form1 : Form
@@ -6,10 +10,10 @@ namespace Lab5
         {
             InitializeComponent();
         }
-        /* Name:
-         * Date: November 2025
+        /* Name:Zachary Soucy
+         * Date: December 2026
          * This program rolls one dice or calculates mark stats.
-         * Link to your repo in GitHub: 
+         * Link to your repo in GitHub: github.com/zacharySoucy/Lab5
          * */
 
         //class-level random object
@@ -18,31 +22,35 @@ namespace Lab5
         private void Form1_Load(object sender, EventArgs e)
         {
             //select one roll radiobutton
-
+            radOneRoll.Checked = true;
             //add your name to end of form title
 
         } // end form load
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            //call the function
+            clear();
         }
 
         private void btnReset_Click(object sender, EventArgs e)
         {
-            //call the function
 
+            clearStats();
         }
 
         private void btnRollDice_Click(object sender, EventArgs e)
         {
             int dice1, dice2;
             //call ftn RollDice, placing returned number into integers
-
+            dice1 = RollDice();
+            dice2 = RollDice();
+            int total = dice1 + dice2;
             //place integers into labels
-
+            lblDice1.Text = dice1.ToString();
+            lblDice2.Text = dice2.ToString();
             // call ftn GetName sending total and returning name
 
+            string rollName = GetName(total);
             //display name in label
 
         }
@@ -51,7 +59,20 @@ namespace Lab5
         *  Sent: nothing
         *  Return: nothing
         *  Clear the labels */
-
+        private void clear()
+        {
+            lblDice1.Text = "";
+            lblDice2.Text = "";
+            lblRollName.Text = "";
+        }
+        private void clearStats()
+        {
+            lblPass.Text = "";
+            lblFail.Text = "";
+            lblAverage.Text = "";
+            nudNumber.Value = nudNumber.Minimum;
+            lstMarks.Items.Clear();
+        }
 
         /* Name: ClearStats
         *  Sent: nothing
@@ -64,7 +85,13 @@ namespace Lab5
         * Sent: nothing
         * Return: integer (1-6)
         * Simulates rolling one dice */
+        public int RollDice()
+        {
+            var random = new Random();
+            int roll = random.Next(1, 7);
+            return roll;
 
+        }
 
         /* Name: GetName
         * Sent: 1 integer (total of dice1 and dice2) 
@@ -79,6 +106,40 @@ namespace Lab5
         *        11 = Yo-leven
         *        12 = Boxcars
         * Anything else = No special name*/
+        private string GetName(int total)
+        {
+            string rollName;
+            switch (total)
+            {
+                case 2:
+                    rollName = "SnakeEyes ";
+                    break;
+                case 3:
+                    rollName = "little Joe";
+                    break;
+                case 5:
+                    rollName = "Fever";
+                    break;
+                case 7:
+                    rollName = "Most Common";
+                    break;
+                case 9:
+                    rollName = "Center Feild";
+                    break;
+                case 11:
+                    rollName = "Yo-leven";
+                    break;
+                case 12:
+                    rollName = "Box cars";
+                    break;
+                default:
+                    rollName = "No special Name";
+                    break;
+                
+            }
+            return rollName;
+        }
+        
 
         private void btnSwapNumbers_Click(object sender, EventArgs e)
         {
@@ -124,5 +185,8 @@ namespace Lab5
         * Passmark is 60%
         * Calculate average and count how many marks pass and fail
         * The pass and fail values must also get returned for display*/
+
     }
+
+
 }
