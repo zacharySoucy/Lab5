@@ -1,3 +1,5 @@
+using System.CodeDom.Compiler;
+using System.Diagnostics.Eventing.Reader;
 using System.DirectoryServices;
 using System.Drawing.Text;
 using System.Numerics;
@@ -144,11 +146,24 @@ namespace Lab5
         private void btnSwapNumbers_Click(object sender, EventArgs e)
         {
             //call ftn DataPresent twice sending string returning boolean
-
+            string d1 = lblDice1.Text;
+            string d2 = lblDice2.Text;
+            bool present1 = DataPresent(d1);
+            bool present2 = DataPresent(d2);
             //if data present in both labels, call SwapData sending both strings
-
+            if (present1 && present2)
+            {
+                SwapData(ref d1, ref d2);
+                lblDice1.Text = d1;
+                lblDice2.Text = d2;
+            }
+            else
+            {
+                MessageBox.Show("error: please roll the dice");
+            }
             //put data back into labels
-
+            
+          
             //if data not present in either label display error msg
         }
 
@@ -156,27 +171,58 @@ namespace Lab5
         * Sent: string
         * Return: bool (true if data, false if not) 
         * See if string is empty or not*/
+        private bool DataPresent(string data)
+        {
+            if (data == "")
+            {
+               
+                return false;
+            }
+            else
+            {
+                return true;
+            }
 
+
+        }
 
         /* Name: SwapData
         * Sent: 2 strings
         * Return: none 
         * Swaps the memory locations of two strings*/
+        private void SwapData(ref string first, ref string second)
+        {
+            string temp = first;
+            first = second;
+            second = temp;
+            
+            
+        }
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
             //declare variables and array
-
+            int count = (int)nudNumber.Value;
+            int[] marks = new int[count];
+            int passingCount = 0;
+            int failCount = 0;
             //check if seed value
-
+            Random rng = chkSeed.Checked ? new Random((int)nudNumber.Value) : rand;
             //fill array using random number
-
+            lstMarks.Items.Clear();
+            for (int i = 0; i < marks.Length; i++)
+            {
+                marks[i] = rng.Next(0, 101);
+                lstMarks.Items.Add(marks[i]);
+            }
             //call CalcStats sending and returning data
-
+            double average = CalcStats(marks, ref passingCount, ref failCount);
             //display data sent back in labels - average, pass and fail
             // Format average always showing 2 decimal places 
-
-        } // end Generate click
+            lblAverage.Text = average.ToString("F2");
+            lblPass.Text = passingCount.ToString();
+            lblFail.Text = failCount.ToString();
+        } 
 
         /* Name: CalcStats
         * Sent: array and 2 integers
@@ -185,7 +231,34 @@ namespace Lab5
         * Passmark is 60%
         * Calculate average and count how many marks pass and fail
         * The pass and fail values must also get returned for display*/
+        private static double CalcStats(int[] marks, ref int passingCount, ref int failCount)
+        {
+            passingCount = 0;
+            failCount = 0;
 
+            if (marks == null || marks.Length == 0)
+            {
+                return 0.0;
+            }
+
+            int total = 0;
+            const int passMark = 60;
+
+            foreach (int mark in marks)
+            {
+                total += mark;
+                if (mark >= passMark)
+                {
+                    passingCount++;
+                }
+                else
+                {
+                    failCount++;
+                }
+            }
+
+            return (double)total / marks.Length;
+        }
     }
 
 

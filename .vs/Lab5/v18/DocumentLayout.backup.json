@@ -1,9 +1,13 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Aaron.Mitchell\\Downloads\\Lab5-Start\\",
+  "WorkspaceRootPath": "Z:\\Lab5-Start\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1B9BE452-F57D-4206-8B53-5C89874BF9DA}|Lab5\\Lab5.csproj|c:\\users\\aaron.mitchell\\downloads\\lab5-start\\lab5\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{1B9BE452-F57D-4206-8B53-5C89874BF9DA}|Lab5\\Lab5.csproj|z:\\lab5-start\\lab5\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B9BE452-F57D-4206-8B53-5C89874BF9DA}|Lab5\\Lab5.csproj|solutionrelative:lab5\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B9BE452-F57D-4206-8B53-5C89874BF9DA}|Lab5\\Lab5.csproj|z:\\lab5-start\\lab5\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{1B9BE452-F57D-4206-8B53-5C89874BF9DA}|Lab5\\Lab5.csproj|solutionrelative:lab5\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
@@ -23,10 +27,23 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Aaron.Mitchell\\Downloads\\Lab5-Start\\Lab5\\Form1.cs",
+              "Title": "Form1.cs",
+              "DocumentMoniker": "Z:\\Lab5-Start\\Lab5\\Form1.cs",
               "RelativeDocumentMoniker": "Lab5\\Form1.cs",
-              "ToolTip": "C:\\Users\\Aaron.Mitchell\\Downloads\\Lab5-Start\\Lab5\\Form1.cs [Design]",
+              "ToolTip": "Z:\\Lab5-Start\\Lab5\\Form1.cs",
+              "RelativeToolTip": "Lab5\\Form1.cs",
+              "ViewState": "AgIAAMUAAAAAAAAAAADwv9EAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T20:24:14.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "Z:\\Lab5-Start\\Lab5\\Form1.cs",
+              "RelativeDocumentMoniker": "Lab5\\Form1.cs",
+              "ToolTip": "Z:\\Lab5-Start\\Lab5\\Form1.cs [Design]",
               "RelativeToolTip": "Lab5\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T16:48:53.161Z",
